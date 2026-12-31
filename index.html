@@ -3,331 +3,295 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#090d0b">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NFT Radar</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-
 <style>
-:root {
-  --bg: #090d0b;
-  --card: #111814;
-  --card2: #151e18;
-  --green: #a5f36b;
-  --green2: #75c94c;
-  --text: #f0f5ef;
-  --muted: #849187;
-  --border: #26332a;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  padding: 22px 17px 35px;
-  background: var(--bg);
-  color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-}
-.container { max-width: 520px; margin: auto; }
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 27px;
-}
-.brand { display: flex; align-items: center; gap: 11px; }
-.logo {
-  width: 43px; height: 43px;
-  display: grid; place-items: center;
-  border-radius: 14px;
-  background: #1c2b1c;
-  color: var(--green);
-  font-size: 23px;
-}
-h1 { font-size: 21px; margin: 0; letter-spacing: -.5px; }
-.subtitle { color: var(--muted); font-size: 12px; margin-top: 4px; }
-.status {
-  color: var(--green);
-  font-size: 11px;
-  border: 1px solid #344b2c;
-  background: #172316;
-  border-radius: 20px;
-  padding: 7px 10px;
-}
-.status:before { content: "● "; font-size: 8px; }
-.hero {
-  padding: 20px;
-  border: 1px solid #31432d;
-  border-radius: 19px;
-  background: linear-gradient(135deg, #1a291b, #111814 75%);
-  margin-bottom: 24px;
-}
-.hero-label {
-  color: var(--green);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-}
-.hero h2 { font-size: 23px; margin: 9px 0 6px; }
-.hero p { color: #a0aea1; font-size: 13px; line-height: 1.5; margin: 0; }
-.section-title {
-  font-size: 14px;
-  font-weight: 700;
-  margin: 23px 0 12px;
-}
-.section-hint { color: var(--muted); font-size: 11px; font-weight: 400; }
-.markets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
-.market {
-  background: var(--card);
-  border: 1px solid var(--border);
-  color: var(--muted);
-  padding: 15px 5px;
-  border-radius: 13px;
-  text-align: center;
-  font-size: 12px;
-  cursor: pointer;
-}
-.market strong { display: block; font-size: 13px; margin-bottom: 5px; color: var(--text); }
-.market.active {
-  border-color: var(--green);
-  background: #1b2b1a;
-  color: var(--green);
-}
-.field {
-  width: 100%;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 14px;
-  color: var(--text);
-  font-size: 14px;
-  outline: none;
-}
-.field:focus { border-color: var(--green2); }
-.field::placeholder { color: #657168; }
-label { display: block; font-size: 12px; color: #aab5aa; margin-bottom: 8px; }
-.field-group { margin-bottom: 15px; }
-.price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
-.options-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  overflow: hidden;
-}
-.option {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 15px;
-  gap: 12px;
-}
-.option + .option { border-top: 1px solid var(--border); }
-.option-title { font-size: 13px; font-weight: 600; }
-.option-desc { font-size: 11px; color: var(--muted); margin-top: 4px; }
-.switch { position: relative; width: 44px; height: 25px; flex-shrink: 0; }
-.switch input { display: none; }
-.track {
-  position: absolute; inset: 0;
-  border-radius: 20px;
-  background: #354139;
-  transition: .2s;
-  cursor: pointer;
-}
-.track:before {
-  content: "";
-  position: absolute;
-  width: 19px; height: 19px;
-  left: 3px; top: 3px;
-  border-radius: 50%;
-  background: white;
-  transition: .2s;
-}
-.switch input:checked + .track { background: var(--green2); }
-.switch input:checked + .track:before { transform: translateX(19px); }
-.save {
-  width: 100%;
-  margin-top: 25px;
-  padding: 17px;
-  border: none;
-  border-radius: 14px;
-  background: var(--green);
-  color: #10180d;
-  font-size: 15px;
-  font-weight: 800;
-  cursor: pointer;
-}
-.save:active { transform: scale(.99); }
-.footer {
-  text-align: center;
-  color: #657168;
-  font-size: 11px;
-  margin-top: 17px;
-  line-height: 1.6;
-}
-.message {
-  display: none;
-  margin-top: 13px;
-  padding: 12px;
-  border-radius: 10px;
-  background: #1b2b1a;
-  color: var(--green);
-  text-align: center;
-  font-size: 12px;
-}
+:root{--bg:#090d0b;--card:#111814;--card2:#151e18;--green:#a5f36b;--green2:#75c94c;--text:#f0f5ef;--muted:#849187;--border:#26332a}
+*{box-sizing:border-box}
+body{margin:0;padding:20px 15px 35px;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+.container{max-width:600px;margin:auto}
+.header{margin-bottom:22px}
+.logo{color:var(--green);font-size:12px;font-weight:bold;letter-spacing:2px}
+h1{font-size:27px;margin:8px 0 5px}
+.subtitle{color:var(--muted);font-size:13px}
+.section-title{font-size:15px;font-weight:bold;margin:24px 0 11px}
+.section-hint{color:var(--muted);font-size:12px;font-weight:normal}
+.markets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.market{border:1px solid var(--border);background:var(--card);color:var(--muted);border-radius:11px;padding:13px 5px;font-weight:bold;font-size:13px}
+.market.active{border-color:var(--green);color:var(--green);background:#172419}
+.field-group{margin-bottom:12px}
+.field-group label{display:block;color:var(--muted);font-size:12px;margin:0 0 7px 2px}
+.field{width:100%;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:10px;padding:14px;font-size:14px;outline:none}
+.field:focus{border-color:var(--green)}
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.catalog-box{background:var(--card);border:1px solid var(--border);border-radius:13px;overflow:hidden}
+.catalog-top{padding:11px}
+.catalog-search{margin-bottom:9px}
+.catalog-actions{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.small-button{border:1px solid var(--border);background:var(--card2);color:var(--green);border-radius:8px;padding:8px 10px;font-size:11px;font-weight:bold}
+.counter{color:var(--muted);font-size:11px}
+.catalog-list{max-height:290px;overflow-y:auto;border-top:1px solid var(--border);padding:5px 9px;scrollbar-width:thin;scrollbar-color:var(--green2) var(--card)}
+.catalog-item{display:flex;align-items:center;gap:11px;min-height:58px;padding:7px 5px;border-bottom:1px solid #202a23;cursor:pointer}
+.catalog-item:last-child{border-bottom:0}
+.catalog-item input{width:17px;height:17px;accent-color:var(--green2);flex-shrink:0}
+.thumb-wrap{width:43px;height:43px;flex-shrink:0;border-radius:9px;overflow:hidden;background:var(--card2);display:flex;align-items:center;justify-content:center;color:var(--green);font-size:12px;font-weight:bold}
+.thumb-wrap img{width:100%;height:100%;object-fit:cover}
+.item-name{font-size:13px;font-weight:bold;overflow-wrap:anywhere}
+.item-subtitle{color:var(--muted);font-size:10px;margin-top:4px}
+.empty{padding:22px 10px;color:var(--muted);text-align:center;font-size:12px}
+.options-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:0 13px}
+.option{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--border);font-size:13px}
+.option:last-child{border-bottom:0}
+.option small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.switch{accent-color:var(--green2);width:19px;height:19px}
+.save{width:100%;margin-top:23px;border:0;border-radius:12px;padding:17px;background:var(--green);color:#10180e;font-weight:bold;font-size:14px}
+.save:disabled{opacity:.5}
+.message{text-align:center;color:var(--muted);font-size:12px;margin-top:13px;min-height:18px}
+.loading{color:var(--green)}
 </style>
 </head>
-
 <body>
 <div class="container">
+<div class="header">
+<div class="logo">NFT RADAR</div>
+<h1>Настройки фильтров</h1>
+<div class="subtitle">Выбери коллекции и характеристики NFT</div>
+</div>
 
-  <header class="header">
-    <div class="brand">
-      <div class="logo">⌕</div>
-      <div>
-        <h1>NFT RADAR</h1>
-        <div class="subtitle">Marketplace monitoring terminal</div>
-      </div>
-    </div>
-    <div class="status">READY</div>
-  </header>
+<div class="section-title">Маркетплейс</div>
+<div class="markets">
+<button class="market active" data-market="all">Все</button>
+<button class="market" data-market="portals">Portals</button>
+<button class="market" data-market="mrkt">MRKT</button>
+</div>
 
-  <section class="hero">
-    <div class="hero-label">CONTROL CENTER</div>
-    <h2>Настрой свой радар</h2>
-    <p>Выбери маркетплейс, задай параметры поиска и сохрани фильтры.</p>
-  </section>
+<div class="section-title">Коллекции <span class="section-hint">· можно выбрать несколько</span></div>
+<div class="catalog-box">
+<div class="catalog-top">
+<input class="field catalog-search" id="collectionSearch" placeholder="Поиск коллекции...">
+<div class="catalog-actions">
+<button class="small-button" id="selectCollections">Выбрать найденные</button>
+<button class="small-button" id="clearCollections">Снять выбор</button>
+<span class="counter" id="collectionCount">0 выбрано</span>
+</div>
+</div>
+<div class="catalog-list" id="collectionList"><div class="empty loading">Загружаю коллекции...</div></div>
+</div>
 
-  <div class="section-title">Маркетплейс</div>
-  <div class="markets">
-    <button class="market active" data-market="all">
-      <strong>ALL</strong>Все площадки
-    </button>
-    <button class="market" data-market="portals">
-      <strong>PORTALS</strong>Portals
-    </button>
-    <button class="market" data-market="mrkt">
-      <strong>MRKT</strong>MRKT
-    </button>
-  </div>
+<div class="section-title">Диапазон цены <span class="section-hint">· TON / GRAM</span></div>
+<div class="price-grid">
+<div class="field-group">
+<label for="min">Минимальная</label>
+<input class="field" id="min" type="number" min="0" step="any" placeholder="0">
+</div>
+<div class="field-group">
+<label for="max">Максимальная</label>
+<input class="field" id="max" type="number" min="0" step="any" placeholder="Без лимита">
+</div>
+</div>
 
-  <div class="section-title">Коллекция</div>
-  <div class="field-group">
-    <input class="field" id="collection" placeholder="Название коллекции или пусто">
-  </div>
+<div class="section-title">Фоны / Backdrops <span class="section-hint">· можно выбрать несколько</span></div>
+<div class="catalog-box">
+<div class="catalog-top">
+<input class="field catalog-search" id="backdropSearch" placeholder="Поиск фона...">
+<div class="catalog-actions">
+<button class="small-button" id="selectBackdrops">Выбрать найденные</button>
+<button class="small-button" id="clearBackdrops">Снять выбор</button>
+<span class="counter" id="backdropCount">0 выбрано</span>
+</div>
+</div>
+<div class="catalog-list" id="backdropList"><div class="empty loading">Загружаю фоны...</div></div>
+</div>
 
-  <div class="section-title">Диапазон цены <span class="section-hint">· TON / GRAM</span></div>
-  <div class="price-grid">
-    <div class="field-group">
-      <label for="min">Минимальная</label>
-      <input class="field" id="min" type="number" min="0" step="any" placeholder="0">
-    </div>
-    <div class="field-group">
-      <label for="max">Максимальная</label>
-      <input class="field" id="max" type="number" min="0" step="any" placeholder="Без лимита">
-    </div>
-  </div>
+<div class="section-title">Дополнительные фильтры</div>
+<div class="options-card">
+<label class="option">
+<span>Только новые объявления<small>Передать настройку сканеру</small></span>
+<input class="switch" type="checkbox" id="newOnly" checked>
+</label>
+<label class="option">
+<span>Только недооценённые<small>Фильтр пока не подключён в сканере</small></span>
+<input class="switch" type="checkbox" id="undervalued">
+</label>
+</div>
 
-  <div class="section-title">Характеристики NFT</div>
-  <div class="field-group">
-    <label for="background">Фон / Backdrop</label>
-    <input class="field" id="background" placeholder="Например: Black">
-  </div>
-  <div class="field-group">
-    <label for="model">Модель / Model</label>
-    <input class="field" id="model" placeholder="Например: Jelly Bunny">
-  </div>
-
-  <div class="section-title">Дополнительные фильтры</div>
-  <div class="options-card">
-    <div class="option">
-      <div>
-        <div class="option-title">Только новые лоты</div>
-        <div class="option-desc">Показывать недавно выставленные NFT</div>
-      </div>
-      <label class="switch">
-        <input type="checkbox" id="newOnly" checked>
-        <span class="track"></span>
-      </label>
-    </div>
-    <div class="option">
-      <div>
-        <div class="option-title">Недооценённые NFT</div>
-        <div class="option-desc">Фильтр потенциально выгодных лотов</div>
-      </div>
-      <label class="switch">
-        <input type="checkbox" id="undervalued">
-        <span class="track"></span>
-      </label>
-    </div>
-  </div>
-
-  <button class="save" id="save">СОХРАНИТЬ ФИЛЬТРЫ ↗</button>
-  <div class="message" id="message"></div>
-
-  <div class="footer">
-    NFT RADAR · CONTROL PANEL<br>
-    Настройки отправляются Telegram-боту
-  </div>
-
+<button class="save" id="save" disabled>ЗАГРУЗКА КАТАЛОГА...</button>
+<div class="message" id="message"></div>
 </div>
 
 <script>
-const tg = window.Telegram && window.Telegram.WebApp;
-if (tg) {
-  tg.ready();
-  tg.expand();
-}
+const tg=window.Telegram&&window.Telegram.WebApp;
+if(tg){tg.ready();tg.expand()}
 
-let selectedMarket = "all";
+let selectedMarket="all";
+let collections=[];
+let backdrops=[];
+const selectedCollections=new Set();
+const selectedBackdrops=new Set();
 
-document.querySelectorAll(".market").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".market").forEach(item => item.classList.remove("active"));
-    button.classList.add("active");
-    selectedMarket = button.dataset.market;
-  });
+document.querySelectorAll(".market").forEach(button=>{
+button.addEventListener("click",()=>{
+document.querySelectorAll(".market").forEach(x=>x.classList.remove("active"));
+button.classList.add("active");
+selectedMarket=button.dataset.market;
+});
 });
 
-document.getElementById("save").addEventListener("click", () => {
-  const minValue = document.getElementById("min").value;
-  const maxValue = document.getElementById("max").value;
+function showMessage(text){document.getElementById("message").textContent=text}
 
-  const min = minValue === "" ? null : Number(minValue);
-  const max = maxValue === "" ? null : Number(maxValue);
+function updateCounts(){
+document.getElementById("collectionCount").textContent=selectedCollections.size+" выбрано";
+document.getElementById("backdropCount").textContent=selectedBackdrops.size+" выбрано";
+}
 
-  if ((min !== null && min < 0) || (max !== null && max < 0)) {
-    showMessage("Цена не может быть отрицательной");
-    return;
-  }
+function makeItem(item,type){
+const isCollection=type==="collection";
+const id=isCollection?item.id:item.name;
+const name=item.name;
+const selected=isCollection?selectedCollections:selectedBackdrops;
+const label=document.createElement("label");
+label.className="catalog-item";
 
-  if (min !== null && max !== null && min > max) {
-    showMessage("Минимальная цена больше максимальной");
-    return;
-  }
-
-  const filters = {
-    market: selectedMarket,
-    collection: document.getElementById("collection").value.trim(),
-    min_price: min,
-    max_price: max,
-    background: document.getElementById("background").value.trim(),
-    model: document.getElementById("model").value.trim(),
-    new_only: document.getElementById("newOnly").checked,
-    undervalued: document.getElementById("undervalued").checked
-  };
-
-  if (tg) {
-    tg.sendData(JSON.stringify(filters));
-  } else {
-    console.log("NFT Radar filters:", filters);
-    showMessage("Открой Mini App через Telegram для сохранения");
-  }
+const checkbox=document.createElement("input");
+checkbox.type="checkbox";
+checkbox.checked=selected.has(id);
+checkbox.addEventListener("change",()=>{
+if(checkbox.checked)selected.add(id);
+else selected.delete(id);
+updateCounts();
 });
 
-function showMessage(text) {
-  const message = document.getElementById("message");
-  message.textContent = text;
-  message.style.display = "block";
+const wrap=document.createElement("div");
+wrap.className="thumb-wrap";
+const fallback=document.createElement("span");
+fallback.textContent=name.slice(0,2).toUpperCase();
+wrap.appendChild(fallback);
+
+if(item.photo_url){
+const img=document.createElement("img");
+img.src=item.photo_url;
+img.alt=name;
+img.loading="lazy";
+img.onerror=()=>img.remove();
+wrap.appendChild(img);
 }
+
+const textBox=document.createElement("div");
+const title=document.createElement("div");
+title.className="item-name";
+title.textContent=name;
+textBox.appendChild(title);
+
+if(!isCollection){
+const sub=document.createElement("div");
+sub.className="item-subtitle";
+sub.textContent=item.photo_url?"Пример NFT с этим фоном":"Изображение пока недоступно";
+textBox.appendChild(sub);
+}
+
+label.appendChild(checkbox);
+label.appendChild(wrap);
+label.appendChild(textBox);
+return label;
+}
+
+function renderCollections(){
+const list=document.getElementById("collectionList");
+const q=document.getElementById("collectionSearch").value.trim().toLowerCase();
+const filtered=collections.filter(x=>x.name.toLowerCase().includes(q));
+list.replaceChildren();
+if(!filtered.length){list.innerHTML='<div class="empty">Ничего не найдено</div>';return}
+filtered.forEach(x=>list.appendChild(makeItem(x,"collection")));
+}
+
+function renderBackdrops(){
+const list=document.getElementById("backdropList");
+const q=document.getElementById("backdropSearch").value.trim().toLowerCase();
+const filtered=backdrops.filter(x=>x.name.toLowerCase().includes(q));
+list.replaceChildren();
+if(!filtered.length){list.innerHTML='<div class="empty">Ничего не найдено</div>';return}
+filtered.forEach(x=>list.appendChild(makeItem(x,"backdrop")));
+}
+
+document.getElementById("collectionSearch").addEventListener("input",renderCollections);
+document.getElementById("backdropSearch").addEventListener("input",renderBackdrops);
+
+document.getElementById("selectCollections").addEventListener("click",()=>{
+const q=document.getElementById("collectionSearch").value.trim().toLowerCase();
+collections.filter(x=>x.name.toLowerCase().includes(q)).forEach(x=>selectedCollections.add(x.id));
+renderCollections();updateCounts();
+});
+
+document.getElementById("clearCollections").addEventListener("click",()=>{
+selectedCollections.clear();renderCollections();updateCounts();
+});
+
+document.getElementById("selectBackdrops").addEventListener("click",()=>{
+const q=document.getElementById("backdropSearch").value.trim().toLowerCase();
+backdrops.filter(x=>x.name.toLowerCase().includes(q)).forEach(x=>selectedBackdrops.add(x.name));
+renderBackdrops();updateCounts();
+});
+
+document.getElementById("clearBackdrops").addEventListener("click",()=>{
+selectedBackdrops.clear();renderBackdrops();updateCounts();
+});
+
+async function loadCatalog(){
+try{
+const response=await fetch("./catalog.json?v=1");
+if(!response.ok)throw new Error("HTTP "+response.status);
+const data=await response.json();
+if(!Array.isArray(data.collections)||!Array.isArray(data.backdrops))throw new Error("Неверный формат каталога");
+collections=data.collections;
+backdrops=data.backdrops;
+renderCollections();renderBackdrops();updateCounts();
+document.getElementById("save").disabled=false;
+document.getElementById("save").textContent="СОХРАНИТЬ ФИЛЬТРЫ ↗";
+showMessage("Загружено: "+collections.length+" коллекций и "+backdrops.length+" фонов");
+}catch(error){
+console.error(error);
+showMessage("Не удалось загрузить catalog.json. Проверь публикацию файла на GitHub.");
+document.getElementById("collectionList").innerHTML='<div class="empty">Ошибка загрузки коллекций</div>';
+document.getElementById("backdropList").innerHTML='<div class="empty">Ошибка загрузки фонов</div>';
+document.getElementById("save").textContent="КАТАЛОГ НЕ ЗАГРУЖЕН";
+}
+}
+
+document.getElementById("save").addEventListener("click",()=>{
+const minValue=document.getElementById("min").value;
+const maxValue=document.getElementById("max").value;
+const min=minValue===""?null:Number(minValue);
+const max=maxValue===""?null:Number(maxValue);
+
+if((min!==null&&(!Number.isFinite(min)||min<0))||(max!==null&&(!Number.isFinite(max)||max<0))){
+showMessage("Цена указана некорректно");return;
+}
+if(min!==null&&max!==null&&min>max){
+showMessage("Минимальная цена больше максимальной");return;
+}
+
+const filters={
+marketplace:selectedMarket,
+collections:Array.from(selectedCollections),
+backdrops:Array.from(selectedBackdrops),
+background:selectedBackdrops.size===1?Array.from(selectedBackdrops)[0]:"all",
+min_price_ton:min,
+max_price_ton:max,
+new_only:document.getElementById("newOnly").checked,
+undervalued_only:document.getElementById("undervalued").checked
+};
+
+if(tg){
+tg.sendData(JSON.stringify(filters));
+showMessage("Настройки отправлены боту");
+}else{
+console.log("NFT Radar filters:",filters);
+showMessage("Открой Mini App через Telegram для сохранения");
+}
+});
+
+loadCatalog();
 </script>
 </body>
 </html>
